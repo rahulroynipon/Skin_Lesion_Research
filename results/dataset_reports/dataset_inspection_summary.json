@@ -1,0 +1,225 @@
+{
+  "HAM10000": {
+    "dataset": "HAM10000",
+    "metadata_file": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/datasets/raw/HAM10000/HAM10000_metadata.csv",
+    "metadata_rows": 10015,
+    "metadata_columns": [
+      "lesion_id",
+      "image_id",
+      "dx",
+      "dx_type",
+      "age",
+      "sex",
+      "localization",
+      "dataset"
+    ],
+    "missing_values_per_column": {
+      "lesion_id": 0,
+      "image_id": 0,
+      "dx": 0,
+      "dx_type": 0,
+      "age": 57,
+      "sex": 0,
+      "localization": 0,
+      "dataset": 0
+    },
+    "duplicate_image_id_rows": 0,
+    "unique_lesion_ids": 7470,
+    "part_1_count": 5000,
+    "part_2_count": 5015,
+    "part_overlap_count": 0,
+    "total_unique_images_on_disk": 10015,
+    "missing_from_disk_count": 0,
+    "extra_on_disk_count": 0,
+    "dx_distribution": {
+      "nv": 6705,
+      "mel": 1113,
+      "bkl": 1099,
+      "bcc": 514,
+      "akiec": 327,
+      "vasc": 142,
+      "df": 115
+    },
+    "dx_type_distribution": {
+      "histo": 5340,
+      "follow_up": 3704,
+      "consensus": 902,
+      "confocal": 69
+    },
+    "image_audit": {
+      "total_images_checked": 10015,
+      "corrupted_count": 0,
+      "corrupted_examples": [],
+      "color_modes": {
+        "RGB": 10015
+      },
+      "top_resolutions": [
+        {
+          "width": 600,
+          "height": 450,
+          "count": 10015
+        }
+      ],
+      "unique_sha256_count": 10013,
+      "duplicate_file_group_count": 2,
+      "duplicate_file_groups_sample": [
+        [
+          "ISIC_0024777",
+          "ISIC_0029938"
+        ],
+        [
+          "ISIC_0024366",
+          "ISIC_0029861"
+        ]
+      ]
+    }
+  },
+  "BCN20000": {
+    "dataset": "BCN20000",
+    "metadata_file": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/datasets/raw/BCN20000/bcn20000_metadata.csv",
+    "metadata_rows": 18946,
+    "metadata_columns": [
+      "isic_id",
+      "public",
+      "copyright_license",
+      "attribution",
+      "image_url",
+      "expected_size_bytes",
+      "acquisition_pixels_x",
+      "acquisition_pixels_y",
+      "acquisition_image_type",
+      "clinical_concomitant_biopsy",
+      "clinical_sex",
+      "clinical_anatom_site_1",
+      "clinical_anatom_site_2",
+      "clinical_diagnosis_1",
+      "clinical_diagnosis_2",
+      "clinical_diagnosis_3",
+      "clinical_diagnosis_confirm_type",
+      "clinical_melanocytic",
+      "clinical_age_approx",
+      "clinical_lesion_id",
+      "clinical_anatom_site_special"
+    ],
+    "missing_values_per_column": {
+      "isic_id": 0,
+      "public": 0,
+      "copyright_license": 0,
+      "attribution": 0,
+      "image_url": 0,
+      "expected_size_bytes": 0,
+      "acquisition_pixels_x": 0,
+      "acquisition_pixels_y": 0,
+      "acquisition_image_type": 0,
+      "clinical_concomitant_biopsy": 0,
+      "clinical_sex": 117,
+      "clinical_anatom_site_1": 1066,
+      "clinical_anatom_site_2": 11577,
+      "clinical_diagnosis_1": 1156,
+      "clinical_diagnosis_2": 1156,
+      "clinical_diagnosis_3": 1307,
+      "clinical_diagnosis_confirm_type": 3506,
+      "clinical_melanocytic": 1156,
+      "clinical_age_approx": 121,
+      "clinical_lesion_id": 0,
+      "clinical_anatom_site_special": 18177
+    },
+    "duplicate_isic_id_rows": 0,
+    "unique_lesion_ids": 5440,
+    "total_unique_images_on_disk": 18946,
+    "missing_from_disk_count": 0,
+    "extra_on_disk_count": 0,
+    "diagnosis_combinations": [
+      {
+        "clinical_diagnosis_1": "Benign",
+        "clinical_diagnosis_2": "Benign melanocytic proliferations",
+        "clinical_diagnosis_3": "Nevus",
+        "count": 5647
+      },
+      {
+        "clinical_diagnosis_1": "Malignant",
+        "clinical_diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+        "clinical_diagnosis_3": "Melanoma, NOS",
+        "count": 4003
+      },
+      {
+        "clinical_diagnosis_1": "Malignant",
+        "clinical_diagnosis_2": "Malignant adnexal epithelial proliferations - Follicular",
+        "clinical_diagnosis_3": "Basal cell carcinoma",
+        "count": 3676
+      },
+      {
+        "clinical_diagnosis_1": "Benign",
+        "clinical_diagnosis_2": "Benign epidermal proliferations",
+        "clinical_diagnosis_3": "Seborrheic keratosis",
+        "count": 1268
+      },
+      {
+        "clinical_diagnosis_1": null,
+        "clinical_diagnosis_2": null,
+        "clinical_diagnosis_3": null,
+        "count": 1156
+      },
+      {
+        "clinical_diagnosis_1": "Indeterminate",
+        "clinical_diagnosis_2": "Indeterminate epidermal proliferations",
+        "clinical_diagnosis_3": "Solar or actinic keratosis",
+        "count": 1088
+      },
+      {
+        "clinical_diagnosis_1": "Malignant",
+        "clinical_diagnosis_2": "Malignant melanocytic proliferations (Melanoma)",
+        "clinical_diagnosis_3": "Melanoma metastasis",
+        "count": 633
+      },
+      {
+        "clinical_diagnosis_1": "Malignant",
+        "clinical_diagnosis_2": "Malignant epidermal proliferations",
+        "clinical_diagnosis_3": "Squamous cell carcinoma, NOS",
+        "count": 559
+      },
+      {
+        "clinical_diagnosis_1": "Benign",
+        "clinical_diagnosis_2": "Benign soft tissue proliferations - Fibro-histiocytic",
+        "clinical_diagnosis_3": "Scar",
+        "count": 314
+      },
+      {
+        "clinical_diagnosis_1": "Benign",
+        "clinical_diagnosis_2": "Benign epidermal proliferations",
+        "clinical_diagnosis_3": "Solar lentigo",
+        "count": 283
+      },
+      {
+        "clinical_diagnosis_1": "Benign",
+        "clinical_diagnosis_2": "Benign soft tissue proliferations - Fibro-histiocytic",
+        "clinical_diagnosis_3": "Dermatofibroma",
+        "count": 168
+      },
+      {
+        "clinical_diagnosis_1": "Benign",
+        "clinical_diagnosis_2": "Benign soft tissue proliferations - Vascular",
+        "clinical_diagnosis_3": null,
+        "count": 151
+      }
+    ],
+    "image_audit": {
+      "total_images_checked": 18946,
+      "corrupted_count": 0,
+      "corrupted_examples": [],
+      "color_modes": {
+        "RGB": 18946
+      },
+      "top_resolutions": [
+        {
+          "width": 1024,
+          "height": 1024,
+          "count": 18946
+        }
+      ],
+      "unique_sha256_count": 18946,
+      "duplicate_file_group_count": 0,
+      "duplicate_file_groups_sample": []
+    }
+  }
+}

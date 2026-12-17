@@ -1,0 +1,3 @@
+lesion_id,image_id,dx,dx_type,age,sex,localization,dataset,exclusion_reason,duplicate_of
+HAM_0002300,ISIC_0029861,nv,histo,35.0,female,back,vienna_dias,exact_sha256_duplicate,ISIC_0024366
+HAM_0001895,ISIC_0029938,nv,histo,25.0,male,chest,vienna_dias,exact_sha256_duplicate,ISIC_0024777
