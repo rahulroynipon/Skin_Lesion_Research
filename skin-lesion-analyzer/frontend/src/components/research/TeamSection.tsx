@@ -97,9 +97,20 @@ export function TeamSection() {
                   : "border border-[#E2E8F0]"
               }`}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E6F6F5] text-base font-semibold text-[#0B1F3A]">
-                {member.initials}
-              </div>
+              {member.photo ? (
+                <div className="h-14 w-14 overflow-hidden rounded-full border border-[#E2E8F0] bg-[#E6F6F5]">
+                  {/* eslint-disable-next-line @next/next/img-element */}
+                  <img
+                    src={member.photo}
+                    alt={`Portrait of ${member.name}`}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F6F5] text-base font-semibold text-[#0B1F3A]">
+                  {member.initials}
+                </div>
+              )}
 
               <h3
                 className={`mt-4 text-[18px] font-semibold leading-[26px] ${

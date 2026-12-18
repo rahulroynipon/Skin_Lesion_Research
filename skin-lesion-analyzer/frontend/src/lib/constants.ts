@@ -60,6 +60,7 @@ export const INSTITUTION_INFO = {
       role: "Research Team Member",
       email: "rahulroynipon@gmail.com",
       initials: "RN",
+      photo: "/images/member-rahul.jpg",
       isPlaceholder: false,
     },
     {
@@ -67,6 +68,7 @@ export const INSTITUTION_INFO = {
       role: "Research Team Member",
       email: "Details to be added",
       initials: "02",
+      photo: null,
       isPlaceholder: true,
     },
     {
@@ -74,6 +76,7 @@ export const INSTITUTION_INFO = {
       role: "Research Team Member",
       email: "Details to be added",
       initials: "03",
+      photo: null,
       isPlaceholder: true,
     },
     {
@@ -81,6 +84,7 @@ export const INSTITUTION_INFO = {
       role: "Research Team Member",
       email: "Details to be added",
       initials: "04",
+      photo: null,
       isPlaceholder: true,
     },
   ],
