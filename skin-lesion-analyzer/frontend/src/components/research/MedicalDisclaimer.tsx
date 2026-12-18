@@ -17,7 +17,7 @@ export function MedicalDisclaimer() {
           aria-label="Academic Research Disclaimer"
           className="overflow-hidden rounded-xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FEF3C7]"
         >
-          <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-200/70 text-[#B45309]">

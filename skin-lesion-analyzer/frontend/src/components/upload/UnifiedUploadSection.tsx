@@ -200,7 +200,7 @@ export function UnifiedUploadSection({
                     {items.length} / 10 images
                   </span>
                 </div>
-                <span className="text-[13px] text-[#64748B]">
+                <span className="hidden text-[13px] text-[#64748B] sm:inline">
                   Drag &amp; drop additional JPG, PNG, or WEBP files here
                 </span>
               </div>
@@ -255,12 +255,12 @@ export function UnifiedUploadSection({
               </div>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-5">
+            <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#E2E8F0] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={onClearAll}
                 disabled={items.length === 0 || isAnalyzing}
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 text-sm font-medium text-[#1E293B] transition-colors duration-150 hover:border-[#0B1F3A] hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:border-[#E2E8F0] disabled:text-slate-400"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 text-sm font-medium text-[#1E293B] transition-colors duration-150 hover:border-[#0B1F3A] hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:border-[#E2E8F0] disabled:text-slate-400 sm:w-auto"
               >
                 <Trash2 className="h-4 w-4" />
                 Clear all
@@ -270,7 +270,7 @@ export function UnifiedUploadSection({
                 type="button"
                 onClick={onAnalyze}
                 disabled={items.length === 0 || isAnalyzing}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#14305A] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#14305A] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 sm:w-auto"
               >
                 {isAnalyzing ? (
                   <>

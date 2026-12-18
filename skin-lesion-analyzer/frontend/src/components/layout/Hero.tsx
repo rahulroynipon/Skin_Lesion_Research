@@ -9,11 +9,11 @@ export function Hero() {
     >
       <div className="mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12">
         <div className="max-w-[720px] lg:col-span-7">
-          <div className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#E6F6F5] px-3 py-1 text-[13px] font-medium text-[#0B1F3A]">
+          <div className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#E6F6F5] px-3 py-1 text-[12px] font-medium text-[#0B1F3A] sm:text-[13px]">
             EfficientNet-B0 · 7 classes · Research prototype
           </div>
 
-          <h1 className="font-hero-serif mt-4 text-[34px] font-semibold leading-[42px] tracking-tight text-[#0B1F3A] sm:text-[40px] sm:leading-[48px]">
+          <h1 className="font-hero-serif mt-4 text-[30px] font-semibold leading-[38px] tracking-tight text-[#0B1F3A] sm:text-[40px] sm:leading-[48px]">
             AI-Based Skin Disease Detection from Skin Images
           </h1>
 
@@ -27,17 +27,17 @@ export function Hero() {
             City University · Department of CSE · Dhaka, Bangladesh
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="#upload"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#14305A]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#14305A] sm:w-auto"
             >
               Start Analysis
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#team"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#0B1F3A] bg-white px-5 text-sm font-medium text-[#0B1F3A] transition-colors duration-150 hover:bg-[#F5F7FA]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#0B1F3A] bg-white px-5 text-sm font-medium text-[#0B1F3A] transition-colors duration-150 hover:bg-[#F5F7FA] sm:w-auto"
             >
               <Users className="h-4 w-4" />
               Research Team

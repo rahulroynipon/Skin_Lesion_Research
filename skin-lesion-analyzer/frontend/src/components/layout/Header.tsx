@@ -52,19 +52,29 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
         setMenuOpen(false);
       }
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   return (
     <header id="top" className="sticky top-0 z-50 bg-[#0B1F3A] text-white">
-      <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6">
         <a
           href="#hero"
-          className="inline-flex min-h-[44px] items-center gap-3 text-base font-semibold tracking-tight text-white"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex min-h-[44px] min-w-0 items-center gap-2.5 text-[15px] font-semibold tracking-tight text-white sm:gap-3 sm:text-base"
         >
           <span
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F9D9A] text-white"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F9D9A] text-white"
             aria-hidden="true"
           >
             <svg
@@ -84,10 +94,13 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
               <circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none" />
             </svg>
           </span>
-          <span>Skin Lesion AI Analyzer</span>
+          <span className="truncate">Skin Lesion AI Analyzer</span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex md:items-center md:gap-1">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex md:items-center md:gap-1"
+        >
           {visibleNavItems.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -112,7 +125,7 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white transition-colors duration-150 hover:bg-[#14305A] md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#14305A]/60 text-white transition-colors duration-150 hover:bg-[#14305A] md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -122,7 +135,7 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-[#0B1F3A] px-4 py-3 md:hidden"
+          className="border-t border-white/15 bg-[#0B1F3A] px-4 pb-4 pt-2 shadow-lg md:hidden"
         >
           <div className="flex flex-col gap-1">
             {visibleNavItems.map((item) => {
@@ -132,17 +145,26 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex min-h-[44px] items-center rounded-lg border-l-2 px-3 text-sm font-medium transition-colors duration-150 ${
+                  className={`flex min-h-[44px] items-center justify-between rounded-lg border-l-2 px-3.5 text-sm font-medium transition-colors duration-150 ${
                     isActive
                       ? "border-[#0F9D9A] bg-[#14305A] text-white"
-                      : "border-transparent text-slate-200 hover:bg-[#14305A]"
+                      : "border-transparent text-slate-200 hover:bg-[#14305A]/70 hover:text-white"
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-[#0F9D9A]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </a>
               );
             })}
           </div>
+          <p className="mt-3 border-t border-white/10 px-3.5 pt-2.5 text-[12px] text-slate-400">
+            City University · Department of CSE
+          </p>
         </nav>
       )}
     </header>
