@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, ScanSearch, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "upload", label: "Upload" },
@@ -61,13 +61,28 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <a
           href="#hero"
-          className="inline-flex min-h-[44px] items-center gap-2.5 text-base font-semibold tracking-tight text-white"
+          className="inline-flex min-h-[44px] items-center gap-3 text-base font-semibold tracking-tight text-white"
         >
           <span
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#0F9D9A]/50 bg-[#0F9D9A]/20 text-[#E6F6F5]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F9D9A] text-white"
             aria-hidden="true"
           >
-            <ScanSearch className="h-4 w-4 text-[#0F9D9A]" />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4.5 w-4.5"
+            >
+              <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+              <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+              <path d="M16 20h2a2 2 0 0 0 2-2v-2" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none" />
+            </svg>
           </span>
           <span>Skin Lesion AI Analyzer</span>
         </a>
