@@ -91,11 +91,7 @@ export function TeamSection() {
           {teamMembers.map((member) => (
             <div
               key={member.name}
-              className={`rounded-xl bg-white p-6 ${
-                member.isPlaceholder
-                  ? "border border-dashed border-[#CBD5E1]"
-                  : "border border-[#E2E8F0]"
-              }`}
+              className="rounded-xl border border-[#E2E8F0] bg-white p-6"
             >
               {member.photo ? (
                 <div className="h-14 w-14 overflow-hidden rounded-full border border-[#E2E8F0] bg-[#E6F6F5]">
@@ -112,22 +108,17 @@ export function TeamSection() {
                 </div>
               )}
 
-              <h3
-                className={`mt-4 text-[18px] font-semibold leading-[26px] ${
-                  member.isPlaceholder ? "text-[#64748B]" : "text-[#0B1F3A]"
-                }`}
-              >
+              <h3 className="mt-4 text-[18px] font-semibold leading-[26px] text-[#0B1F3A]">
                 {member.name}
               </h3>
               <p className="mt-0.5 text-[13px] leading-[18px] text-[#64748B]">
                 {member.role}
               </p>
+              <p className="mt-0.5 text-[13px] font-medium leading-[18px] text-[#1E293B]">
+                {member.department}
+              </p>
 
-              {member.isPlaceholder ? (
-                <p className="mt-3 text-[13px] italic text-[#64748B]">
-                  {member.email}
-                </p>
-              ) : (
+              {member.email && (
                 <a
                   href={`mailto:${member.email}`}
                   className="mt-3 inline-flex items-center gap-1.5 break-all text-[13px] font-medium text-[#0B1F3A] underline decoration-[#0F9D9A] underline-offset-4 hover:text-[#14305A]"
