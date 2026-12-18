@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-03",
+  "experiment_slug": "EXP-03_efficientnet_b0_weighted_sampling",
+  "model_name": "efficientnet_b0",
+  "imbalance_strategy": "weighted_random_sampling",
+  "device": "mps",
+  "smoke_test": false,
+  "status": "completed",
+  "epochs_completed": 27,
+  "best_epoch": 20,
+  "best_val_macro_f1": 0.699638,
+  "best_val_accuracy": 0.807393,
+  "best_val_precision_macro": 0.693347,
+  "best_val_recall_macro": 0.727408,
+  "best_val_balanced_accuracy": 0.727408,
+  "total_duration_sec": 4671.63,
+  "stopped_early": true,
+  "best_checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-03_efficientnet_b0_weighted_sampling/best_model.pt",
+  "last_checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-03_efficientnet_b0_weighted_sampling/last_checkpoint.pt",
+  "history_csv_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/results/training/EXP-03_efficientnet_b0_weighted_sampling/training_history.csv"
+}

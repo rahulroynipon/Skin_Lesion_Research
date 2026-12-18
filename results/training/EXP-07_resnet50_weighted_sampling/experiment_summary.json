@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-07",
+  "experiment_slug": "EXP-07_resnet50_weighted_sampling",
+  "model_name": "resnet50",
+  "imbalance_strategy": "weighted_random_sampling",
+  "device": "mps",
+  "smoke_test": false,
+  "status": "completed",
+  "epochs_completed": 26,
+  "best_epoch": 19,
+  "best_val_macro_f1": 0.683853,
+  "best_val_accuracy": 0.806744,
+  "best_val_precision_macro": 0.707651,
+  "best_val_recall_macro": 0.689721,
+  "best_val_balanced_accuracy": 0.689721,
+  "total_duration_sec": 6804.025,
+  "stopped_early": true,
+  "best_checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/resnet50/EXP-07_resnet50_weighted_sampling/best_model.pt",
+  "last_checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/resnet50/EXP-07_resnet50_weighted_sampling/last_checkpoint.pt",
+  "history_csv_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/results/training/EXP-07_resnet50_weighted_sampling/training_history.csv"
+}

@@ -9,6 +9,7 @@ checkpointing, and epoch-wise CSV history logging.
 from __future__ import annotations
 
 import gc
+import json
 import time
 from pathlib import Path
 from typing import Any
@@ -183,14 +184,15 @@ def train_model(
     criterion: nn.Module | None = None,
     max_epochs: int | None = None,
     smoke_test: bool = False,
+    resume: bool = True,
 ) -> dict[str, Any]:
-    """Execute training + validation loop with early stopping and ReduceLROnPlateau."""
+    """Execute training + validation loop with early stopping, resume, and ReduceLROnPlateau."""
     set_global_seed(config.seed)
     device = get_device()
     if str(device) != config.device:
-        print(
-            f"[Notice] Config device={config.device!r}, active runtime device={str(device)!r}",
-            flush=True,
+        raise RuntimeError(
+            f"Device mismatch for {config.experiment_id}: expected {config.device!r}, got {str(device)!r}. "
+            "Refusing to silently switch devices."
         )
 
     if train_loader is None or val_loader is None or criterion is None:
@@ -226,16 +228,36 @@ def train_model(
     best_ckpt_path = ckpt_dir / "best_model.pt"
     last_ckpt_path = ckpt_dir / "last_checkpoint.pt"
     history_csv_path = log_dir / "training_history.csv"
+    summary_json_path = log_dir / "experiment_summary.json"
 
     epochs_to_run = max_epochs if max_epochs is not None else config.epochs
     best_val_macro_f1 = -1.0
     best_epoch = 0
+    start_epoch = 1
     epochs_without_improvement = 0
     stopped_early = False
     history_rows: list[dict[str, Any]] = []
 
+    if resume and not smoke_test and last_ckpt_path.exists() and history_csv_path.exists():
+        ckpt = load_checkpoint(last_ckpt_path, model, optimizer, map_location=device)
+        start_epoch = int(ckpt["epoch"]) + 1
+        best_val_macro_f1 = float(ckpt["best_val_macro_f1"])
+        history_rows = pd.read_csv(history_csv_path).to_dict(orient="records")
+        for r in history_rows:
+            if r.get("is_best"):
+                best_epoch = int(r["epoch"])
+        epochs_without_improvement = max(0, (start_epoch - 1) - best_epoch)
+        for r in history_rows:
+            scheduler.step(float(r["val_macro_f1"]))
+        print(
+            f"[{config.experiment_id}] Resuming from epoch {start_epoch} "
+            f"(best_epoch={best_epoch}, best_val_macro_f1={best_val_macro_f1:.4f}).",
+            flush=True,
+        )
+
+    exp_start_time = time.time()
     try:
-        for epoch in range(1, epochs_to_run + 1):
+        for epoch in range(start_epoch, epochs_to_run + 1):
             t0 = time.time()
             train_metrics = train_one_epoch(
                 model, train_loader, criterion, optimizer, device, num_classes=config.num_classes
@@ -306,16 +328,30 @@ def train_model(
             ) from exc
         raise
 
-    return {
+    total_duration_sec = round(sum(float(r["epoch_duration_sec"]) for r in history_rows), 3)
+    best_row = next((r for r in history_rows if int(r["epoch"]) == best_epoch), history_rows[-1] if history_rows else {})
+    summary = {
         "experiment_id": config.experiment_id,
+        "experiment_slug": config.experiment_slug,
+        "model_name": config.model_name,
+        "imbalance_strategy": config.imbalance_strategy,
         "device": str(device),
         "smoke_test": smoke_test,
+        "status": "completed",
         "epochs_completed": len(history_rows),
         "best_epoch": best_epoch,
-        "best_val_macro_f1": best_val_macro_f1,
+        "best_val_macro_f1": round(float(best_val_macro_f1), 6),
+        "best_val_accuracy": best_row.get("val_accuracy"),
+        "best_val_precision_macro": best_row.get("val_precision_macro"),
+        "best_val_recall_macro": best_row.get("val_recall_macro"),
+        "best_val_balanced_accuracy": best_row.get("val_balanced_accuracy"),
+        "total_duration_sec": total_duration_sec,
         "stopped_early": stopped_early,
         "best_checkpoint_path": str(best_ckpt_path),
         "last_checkpoint_path": str(last_ckpt_path),
         "history_csv_path": str(history_csv_path),
-        "history": history_rows,
     }
+    if not smoke_test:
+        summary_json_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    return {**summary, "history": history_rows}

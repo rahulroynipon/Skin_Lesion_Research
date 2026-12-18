@@ -18,3 +18,7 @@ datasets/processed/*/images/
 models/**/*.pt
 models/**/*.pth
 models/**/*.ckpt
+
+# Verification / smoke test scratch outputs
+**/_smoke_test/
+**/_pipeline_verify/

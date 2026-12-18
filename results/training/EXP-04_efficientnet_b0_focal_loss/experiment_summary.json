@@ -1,0 +1,21 @@
+{
+  "experiment_id": "EXP-04",
+  "experiment_slug": "EXP-04_efficientnet_b0_focal_loss",
+  "model_name": "efficientnet_b0",
+  "imbalance_strategy": "focal_loss",
+  "device": "mps",
+  "smoke_test": false,
+  "status": "completed",
+  "epochs_completed": 30,
+  "best_epoch": 23,
+  "best_val_macro_f1": 0.670448,
+  "best_val_accuracy": 0.787289,
+  "best_val_precision_macro": 0.643632,
+  "best_val_recall_macro": 0.718994,
+  "best_val_balanced_accuracy": 0.718994,
+  "total_duration_sec": 4405.449,
+  "stopped_early": true,
+  "best_checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-04_efficientnet_b0_focal_loss/best_model.pt",
+  "last_checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-04_efficientnet_b0_focal_loss/last_checkpoint.pt",
+  "history_csv_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/results/training/EXP-04_efficientnet_b0_focal_loss/training_history.csv"
+}
