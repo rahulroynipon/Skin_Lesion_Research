@@ -67,19 +67,31 @@ code {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 10px 0 14px 0;
-  font-size: 8.3pt;
+  margin: 6px 0 14px 0;
+  font-size: 7.4pt;
+  line-height: 1.3;
+  border: 1px solid #4a5568;
   page-break-inside: avoid;
+  break-inside: avoid;
+}
+thead {
+  display: table-header-group;
+}
+tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 th, td {
-  border: 1px solid #cbd5e0;
-  padding: 4px 6px;
+  border: 1px solid #718096;
+  padding: 3.5px 4.5px;
   text-align: left;
   vertical-align: top;
+  word-wrap: break-word;
 }
 th {
   background-color: #edf2f7;
   font-weight: bold;
+  border-bottom: 1.5px solid #4a5568;
 }
 tr:nth-child(even) td {
   background-color: #f8fafc;

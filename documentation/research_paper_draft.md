@@ -1,7 +1,5 @@
 # Cross-Dataset Generalization of EfficientNet-B0 and ResNet50 for Multi-Class Skin Lesion Classification
 
-**Draft Status:** First academic draft for review (not final publication version). All quantitative results are derived directly from repository outputs (`Steps 1–12`), and all cited references (`[1]`–`[8]`) have been verified.
-
 ---
 
 ## Abstract
