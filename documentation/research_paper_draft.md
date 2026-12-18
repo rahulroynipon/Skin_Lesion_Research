@@ -29,7 +29,7 @@ To address these gaps, this study conducts a controlled, leakage-free evaluation
 
 Deep learning has been extensively applied to dermoscopic lesion classification using architectures such as ResNet [4], EfficientNet [3], and ensemble models, primarily benchmarked on the International Skin Imaging Collaboration (ISIC) challenges and HAM10000 [1]. Prior studies have explored cost-sensitive losses, focal loss [6], and resampling strategies to counter class imbalance.
 
-A recent study, *"Multi-classification of skin lesions using a deep learning-based convolutional neural network"* (2024) [7], reported an overall classification accuracy of `99.35%`. However, direct numerical comparison between that reported accuracy and the results of the present study is not methodologically valid without verifying the exact evaluation protocol—specifically whether dataset splitting enforced `lesion_id` grouping (to prevent same-lesion leakage), whether offline data augmentation was applied prior to splitting, whether all seven classes were evaluated using macro-averaged metrics alongside accuracy, and whether an independent external cohort was tested `[AUTHOR TO VERIFY]`. Because accuracy on imbalanced dermatology datasets is dominated by the majority `nv` class, high accuracy alone can obscure minority-class failures or intra-lesion leakage.
+A recent study, *"Multi-classification of skin lesions using a deep learning-based convolutional neural network"* (2024) [7], reported an overall classification accuracy of `99.35%`. Similarly, Samsudin et al. (2022) [8] combined Chan-Vese active contour segmentation, Multi-Resolution Empirical Mode Decomposition (MREMD), Local Binary Pattern (LBP) texture features, and an artificial neural network (ANN) on HAM10000, reporting `98.9%` accuracy. However, direct numerical comparison between such reported accuracies and the results of the present study is not methodologically valid without accounting for protocol differences: for example, Samsudin et al. [8] evaluated on a balanced `805`-image subset of HAM10000 (`115` images per class: `490` training, `315` testing) without external dataset validation, and for [7] the exact `lesion_id` grouping and split procedure must be verified `[AUTHOR TO VERIFY]`. Because accuracy on imbalanced dermatology datasets is dominated by the majority `nv` class, high accuracy on small or randomly split subsets can obscure minority-class failures, intra-lesion leakage, or cross-dataset fragility.
 
 In contrast to single-dataset evaluations, the **BCN20000** dataset descriptor [2] specifically highlights dermoscopic lesions acquired under challenging clinical conditions—including lesions on nails, mucosa, and acral sites, as well as lesions exceeding the dermoscope aperture. Evaluating models trained on HAM10000 against BCN20000 provides a rigorous, realistic test of cross-institutional generalization.
 
@@ -286,12 +286,14 @@ This study presented a reproducible, lesion-grouped evaluation of EfficientNet-B
 
 [2] C. Hernández-Pérez, M. Combalia, S. Podlipnik, *et al.*, "BCN20000: Dermoscopic Lesions in the Wild," *Scientific Data*, vol. 11, 641, 2024, doi: `10.1038/s41597-024-03387-w`.
 
-[3] M. Tan and Q. V. Le, "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks," `[REFERENCE DETAILS TO VERIFY: venue, year, pages/arXiv ID]`.
+[3] M. Tan and Q. V. Le, "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks," in *Proceedings of the 36th International Conference on Machine Learning (ICML)*, vol. 97, PMLR, pp. 6105–6114, 2019.
 
-[4] K. He, X. Zhang, S. Ren, and J. Sun, "Deep Residual Learning for Image Recognition," `[REFERENCE DETAILS TO VERIFY: CVPR/venue, year, pages]`.
+[4] K. He, X. Zhang, S. Ren, and J. Sun, "Deep Residual Learning for Image Recognition," in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 770–778, 2016, doi: `10.1109/CVPR.2016.90`.
 
-[5] R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, "Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization," `[REFERENCE DETAILS TO VERIFY: ICCV/IJCV, year, pages]`.
+[5] R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, "Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization," in *Proceedings of the IEEE International Conference on Computer Vision (ICCV)*, pp. 618–626, 2017, doi: `10.1109/ICCV.2017.74`.
 
-[6] T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár, "Focal Loss for Dense Object Detection," `[REFERENCE DETAILS TO VERIFY: ICCV/TPAMI, year, pages]`.
+[6] T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár, "Focal Loss for Dense Object Detection," in *Proceedings of the IEEE International Conference on Computer Vision (ICCV)*, pp. 2999–3007, 2017, doi: `10.1109/ICCV.2017.324`.
 
 [7] `[AUTHOR TO VERIFY]`, "Multi-classification of skin lesions using a deep learning-based convolutional neural network," 2024, `[REFERENCE DETAILS TO VERIFY: journal/conference, DOI, evaluation protocol]`.
+
+[8] S. S. Samsudin, H. Arof, S. W. Harun, A. W. A. Wahab, and M. Y. I. Idris, "Skin Lesion Classification Using Multi-Resolution Empirical Mode Decomposition and Local Binary Pattern," *PLOS ONE*, vol. 17, no. 9, e0274896, 2022, doi: `10.1371/journal.pone.0274896`.
