@@ -1,0 +1,143 @@
+{
+  "experiment_id": "EXP-03",
+  "model_name": "efficientnet_b0",
+  "imbalance_strategy": "weighted_random_sampling",
+  "dataset": "BCN20000_external_test",
+  "checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-03_efficientnet_b0_weighted_sampling/best_model.pt",
+  "checkpoint_epoch": 20,
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "sample_count": 16284,
+  "device": "mps",
+  "evaluated_at_utc": "2026-12-18T04:30:58.741937+00:00",
+  "accuracy": 0.5410218619503807,
+  "precision_macro": 0.4437684790076147,
+  "recall_macro": 0.42095155994262284,
+  "macro_f1": 0.4061486867641951,
+  "balanced_accuracy": 0.42095155994262284,
+  "macro_roc_auc_ovr": 0.8340761505409782,
+  "roc_auc_defined_classes": 7,
+  "per_class": {
+    "akiec": {
+      "precision": 0.20306965761511217,
+      "recall": 0.3161764705882353,
+      "f1": 0.24730409777138748,
+      "support": 1088,
+      "roc_auc_ovr": 0.7798003150984006
+    },
+    "bcc": {
+      "precision": 0.7578499201703034,
+      "recall": 0.38737758433079433,
+      "f1": 0.5126912691269127,
+      "support": 3676,
+      "roc_auc_ovr": 0.8608274130662329
+    },
+    "bkl": {
+      "precision": 0.2858343841950399,
+      "recall": 0.4384268214055448,
+      "f1": 0.3460559796437659,
+      "support": 1551,
+      "roc_auc_ovr": 0.7744502039592955
+    },
+    "df": {
+      "precision": 0.10526315789473684,
+      "recall": 0.21428571428571427,
+      "f1": 0.1411764705882353,
+      "support": 168,
+      "roc_auc_ovr": 0.8855865658499688
+    },
+    "mel": {
+      "precision": 0.6912915851272016,
+      "recall": 0.35298526105420935,
+      "f1": 0.4673391764511328,
+      "support": 4003,
+      "roc_auc_ovr": 0.7841683674952442
+    },
+    "nv": {
+      "precision": 0.6212101829346297,
+      "recall": 0.8599256242252523,
+      "f1": 0.7213309566250743,
+      "support": 5647,
+      "roc_auc_ovr": 0.8698431932974201
+    },
+    "vasc": {
+      "precision": 0.4418604651162791,
+      "recall": 0.37748344370860926,
+      "f1": 0.40714285714285714,
+      "support": 151,
+      "roc_auc_ovr": 0.8838569950202845
+    }
+  },
+  "confusion_matrix": [
+    [
+      344,
+      97,
+      331,
+      44,
+      85,
+      185,
+      2
+    ],
+    [
+      854,
+      1424,
+      338,
+      147,
+      167,
+      712,
+      34
+    ],
+    [
+      177,
+      74,
+      680,
+      26,
+      134,
+      447,
+      13
+    ],
+    [
+      15,
+      11,
+      13,
+      36,
+      14,
+      79,
+      0
+    ],
+    [
+      210,
+      140,
+      703,
+      51,
+      1413,
+      1478,
+      8
+    ],
+    [
+      84,
+      121,
+      310,
+      38,
+      223,
+      4856,
+      15
+    ],
+    [
+      10,
+      12,
+      4,
+      0,
+      8,
+      60,
+      57
+    ]
+  ]
+}
