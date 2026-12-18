@@ -194,7 +194,7 @@ export function UnifiedUploadSection({
                     className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#0B1F3A] bg-white px-4 text-sm font-medium text-[#0B1F3A] transition-colors duration-150 hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Plus className="h-4 w-4" />
-                    {isMaxReached ? "Maximum reached" : "+ Add More Images"}
+                    {isMaxReached ? "Maximum reached" : "Add More Images"}
                   </button>
                   <span className="text-sm font-medium tabular-nums text-[#1E293B]">
                     {items.length} / 10 images
