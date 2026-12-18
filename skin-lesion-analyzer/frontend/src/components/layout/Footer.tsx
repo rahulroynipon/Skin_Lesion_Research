@@ -10,7 +10,11 @@ const FOOTER_LINKS = [
   { href: "#disclaimer", label: "Disclaimer" },
 ] as const;
 
-export function Footer() {
+export function Footer({ showResults = false }: { showResults?: boolean }) {
+  const visibleLinks = showResults
+    ? FOOTER_LINKS
+    : FOOTER_LINKS.filter((link) => link.href !== "#results");
+
   return (
     <footer id="footer" className="bg-[#0B1F3A] py-12 text-white">
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
@@ -48,7 +52,7 @@ export function Footer() {
               aria-label="Footer navigation"
               className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm"
             >
-              {FOOTER_LINKS.map((link) => (
+              {visibleLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}

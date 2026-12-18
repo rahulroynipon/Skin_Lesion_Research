@@ -12,14 +12,21 @@ const NAV_ITEMS = [
   { id: "disclaimer", label: "Disclaimer" },
 ] as const;
 
-export function Header() {
+export function Header({ showResults = false }: { showResults?: boolean }) {
   const [activeId, setActiveId] = useState<string>("upload");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const visibleNavItems = showResults
+    ? NAV_ITEMS
+    : NAV_ITEMS.filter((item) => item.id !== "results");
+
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
+    const items = showResults
+      ? NAV_ITEMS
+      : NAV_ITEMS.filter((item) => item.id !== "results");
+    const sections = items
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
 
     if (sections.length === 0) return;
 
@@ -37,7 +44,7 @@ export function Header() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [showResults]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -64,7 +71,7 @@ export function Header() {
         </a>
 
         <nav aria-label="Primary navigation" className="hidden md:flex md:items-center md:gap-1">
-          {NAV_ITEMS.map((item) => {
+          {visibleNavItems.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
@@ -101,7 +108,7 @@ export function Header() {
           className="border-t border-white/10 bg-[#0B1F3A] px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
+            {visibleNavItems.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a

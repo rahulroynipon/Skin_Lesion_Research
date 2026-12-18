@@ -247,6 +247,7 @@ export default function HomePage() {
     document.getElementById("details")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const hasResults = items.some((item) => item.status !== "idle");
   const completedItems = items.filter(
     (item) => item.status === "done" && item.prediction !== null
   );
@@ -257,7 +258,7 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F5F7FA] text-[#1E293B]">
-      <Header />
+      <Header showResults={hasResults} />
       <main className="flex-1">
         <Hero />
         <UnifiedUploadSection
@@ -269,22 +270,26 @@ export default function HomePage() {
           onClearAll={handleClearAll}
           onAnalyze={handleAnalyze}
         />
-        <BatchResultsSection
-          items={items}
-          selectedId={selectedItem?.id ?? null}
-          onSelectItem={handleSelectDetails}
-        />
-        <PredictionDetailsSection
-          completedItems={completedItems}
-          selectedItem={selectedItem}
-          onSelectItem={handleSelectDetails}
-        />
+        {hasResults && (
+          <>
+            <BatchResultsSection
+              items={items}
+              selectedId={selectedItem?.id ?? null}
+              onSelectItem={handleSelectDetails}
+            />
+            <PredictionDetailsSection
+              completedItems={completedItems}
+              selectedItem={selectedItem}
+              onSelectItem={handleSelectDetails}
+            />
+          </>
+        )}
         <MethodologySection />
         <PerformanceSection />
         <TeamSection />
         <MedicalDisclaimer />
       </main>
-      <Footer />
+      <Footer showResults={hasResults} />
     </div>
   );
 }
