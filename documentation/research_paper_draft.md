@@ -66,12 +66,14 @@ Step 3 label mapping (`src/data/label_mapping.py`) aligned `16,284` BCN20000 ima
 **BKL Mapping Justification and Closed-Set Exclusions:** In HAM10000 [1], `bkl` explicitly groups seborrheic keratoses, solar lentigines, and lichen planus-like keratoses (LPLK) as related benign keratinocytic/epidermal lesions; combining `Seborrheic keratosis` and `Solar lentigo` in BCN20000 restores semantic equivalence, though LPLK is not separately represented in BCN20000. A total of `1,506` labeled BCN20000 images were excluded from closed-set 7-class evaluation: `633` `Melanoma metastasis` (non-primary lesions), `559` `Squamous cell carcinoma, NOS` (invasive SCC, distinct from HAM10000's intraepithelial `akiec`), and `314` `Scar` (not in HAM10000's taxonomy).
 
 **Table 1: Dataset Summary**
+
 | Dataset | Role | Raw Images | Unlabeled / Duplicate Excluded | Out-of-Taxonomy Excluded | Final Retained | Unique Lesions | Native Resolution |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | HAM10000 | Train / Val / Internal Test | 10,015 | 2 (SHA-256 duplicates) | 0 | 10,013 | 7,470 | `600 × 450` |
 | BCN20000 | External Evaluation Only | 18,946 | 1,156 (unlabeled) | 1,506 (`mel` met., `SCC`, `Scar`) | 16,284 | 4,591 | `1024 × 1024` |
 
 **Table 2: Seven-Class Distribution Across HAM10000 and BCN20000**
+
 | Index | Class | Description | HAM10000 Cleaned (`n = 10,013`) | HAM10000 % | BCN20000 Mapped (`n = 16,284`) | BCN20000 % |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
 | 0 | `akiec` | Actinic keratoses / intraepithelial carcinoma | 327 | 3.27% | 1,088 | 6.68% |
@@ -93,6 +95,7 @@ All retained images (`10,013` HAM10000 and `16,284` BCN20000) were converted to 
 **Training-Only Dynamic Augmentation:** During training (`src/data/augmentation.py`), images underwent stochastic `RandomHorizontalFlip(p=0.5)`, `RandomVerticalFlip(p=0.5)`, `RandomRotation(degrees=180)`, and `ColorJitter(brightness=0.15, contrast=0.15, saturation=0.10, hue=0.02)`. Validation, internal test, and external test sets used deterministic resizing and ImageNet normalization only.
 
 **Table 3: Dataset Split Summary**
+
 | Split CSV | Total | `akiec` | `bcc` | `bkl` | `df` | `mel` | `nv` | `vasc` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `ham10000_train.csv` | 7,004 | 239 | 357 | 732 | 76 | 762 | 4,731 | 107 |
@@ -109,6 +112,7 @@ Two ImageNet-pretrained CNN architectures were implemented in PyTorch (`src/mode
 2. **ResNet50 (Comparison):** Initialized with `ResNet50_Weights.IMAGENET1K_V2`; the `fc` layer was replaced with `Dropout(p=0.3)` followed by `Linear(2048, 7)`, yielding `23,522,375` trainable parameters (`0` non-trainable).
 
 **Table 4: Model Architecture Comparison**
+
 | Architecture | Pretrained Weights | Modified Classification Head | Total Parameters | Trainable Parameters |
 | --- | --- | --- | ---: | ---: |
 | EfficientNet-B0 | `EfficientNet_B0_Weights.IMAGENET1K_V1` | `Dropout(0.2) → Linear(1280, 7)` | 4,016,515 | 4,016,515 |
@@ -127,6 +131,7 @@ Eight independent experiments (`EXP-01`–`EXP-08`) were executed sequentially o
 All runs shared `image_size = 224 × 224`, `batch_size = 16`, `max_epochs = 30`, `AdamW(lr = 1e-4, weight_decay = 1e-4)`, `ReduceLROnPlateau(mode="max", factor=0.5, patience=3)` monitoring validation Macro F1, `early_stopping_patience = 7`, `seed = 42`, and `num_workers = 0`. Best checkpoints (`best_model.pt`) were selected strictly by validation Macro F1.
 
 **Table 5: Eight-Experiment Configuration and Training Summary**
+
 | ID | Architecture | Imbalance Strategy | Epochs Run | Best Epoch | Best Val Macro F1 | Duration (s) |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | `EXP-01` | EfficientNet-B0 | Baseline | 16 | 9 | 0.6843 | 3,154.4 |
@@ -151,6 +156,7 @@ Evaluation (`src/evaluation/metrics.py`) used **Accuracy**, **Macro Precision**,
 All eight `best_model.pt` checkpoints were evaluated on `ham10000_test.csv` (`scripts/evaluate_internal_test.py`).
 
 **Table 6: HAM10000 Internal Test Evaluation (`n = 1,467`, Ranked by Macro F1)**
+
 | Rank | ID | Architecture | Strategy | Accuracy | Macro Prec | Macro Rec | Macro F1 | Balanced Acc | Macro ROC-AUC |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | `EXP-03` | EfficientNet-B0 | Weighted Random Sampling | **0.8453** | **0.7841** | 0.7475 | **0.7600** | 0.7475 | 0.9719 |
@@ -171,6 +177,7 @@ All eight `best_model.pt` checkpoints were evaluated on `ham10000_test.csv` (`sc
 Evaluating `EXP-03` unchanged on `bcn20000_external_test.csv` (`n = 16,284`, `scripts/evaluate_external_bcn20000.py`) revealed a marked generalization gap between internal and external cohorts.
 
 **Table 7: BCN20000 External Evaluation (`EXP-03`, `n = 16,284`)**
+
 | Metric | Value |
 | --- | ---: |
 | Accuracy | 0.5410 |
@@ -181,6 +188,7 @@ Evaluating `EXP-03` unchanged on `bcn20000_external_test.csv` (`n = 16,284`, `sc
 | Macro ROC-AUC (OvR) | 0.8341 |
 
 **Table 8: Cross-Dataset Performance Comparison (`EXP-03`: HAM10000 Internal vs. BCN20000 External)**
+
 | Metric | HAM10000 Internal (`n = 1,467`) | BCN20000 External (`n = 16,284`) | Difference (Ext − Int) |
 | --- | ---: | ---: | ---: |
 | Accuracy | 0.8453 | 0.5410 | -0.3042 |
@@ -201,6 +209,7 @@ Because multiple images can belong to the same physical lesion (`1,467` HAM10000
 For paired model comparisons on HAM10000, we used **paired lesion-cluster permutation tests** (`5,000` replicates, `seed = 42`, randomly swapping Model A and Model B predictions per lesion cluster with probability `0.5`, $p = (\text{count}(|\Delta_{\text{perm}}| \ge |\Delta_{\text{obs}}|) + 1) / 5001$), with **Holm–Bonferroni** correction ($\alpha = 0.05$) applied separately per metric family (`m = 8` comparisons). Ordinary image-level McNemar testing was omitted due to intra-lesion dependence, and lesion-level McNemar was omitted to avoid arbitrary multi-image label aggregation assumptions.
 
 **Table 9: 95% Lesion-Cluster Bootstrap Confidence Intervals**
+
 | Dataset | ID | Accuracy (95% CI) | Macro F1 (95% CI) | Balanced Acc (95% CI) | Macro ROC-AUC (95% CI) |
 | --- | --- | --- | --- | --- | --- |
 | HAM10000 | `EXP-01` | 0.8371 [0.8159, 0.8572] | 0.7168 [0.6629, 0.7625] | 0.7155 [0.6604, 0.7669] | 0.9647 [0.9527, 0.9736] |
@@ -214,6 +223,7 @@ For paired model comparisons on HAM10000, we used **paired lesion-cluster permut
 | BCN20000 | `EXP-03` | 0.5410 [0.5287, 0.5532] | 0.4061 [0.3823, 0.4298] | 0.4210 [0.3958, 0.4479] | 0.8341 [0.8232, 0.8453] |
 
 **Table 10: Paired Model Comparison Results on HAM10000 (Holm–Bonferroni Per Metric Family, `m = 8`)**
+
 | Comparison | Δ Macro F1 (95% CI) | Raw p (F1) | Holm p (F1) | Δ Balanced Acc (95% CI) | Holm p (Bal Acc) | Δ Accuracy (95% CI) | Holm p (Acc) |
 | --- | --- | ---: | ---: | --- | ---: | --- | ---: |
 | `EXP-02` vs `EXP-01` | -0.0110 [-0.0481, +0.0358] | 0.6321 | 1.0000 | +0.0317 [-0.0100, +0.0830] | 1.0000 | -0.0239 [-0.0434, -0.0048] | 0.1648 |
@@ -226,6 +236,7 @@ For paired model comparisons on HAM10000, we used **paired lesion-cluster permut
 | `EXP-01` vs `EXP-05` | +0.0041 [-0.0494, +0.0608] | 0.8886 | 1.0000 | +0.0101 [-0.0427, +0.0618] | 1.0000 | -0.0014 [-0.0226, +0.0193] | 1.0000 |
 
 **Table 11: Class-Wise Performance with 95% Cluster-Bootstrap CIs (`EXP-03`)**
+
 | Class | HAM Support | HAM Precision (95% CI) | HAM Recall (95% CI) | HAM F1 (95% CI) | BCN Support | BCN Precision (95% CI) | BCN Recall (95% CI) | BCN F1 (95% CI) | BCN ROC-AUC (95% CI) |
 | --- | ---: | --- | --- | --- | ---: | --- | --- | --- | --- |
 | `akiec` | 44 | 0.6957 [0.5778, 0.8223] | 0.7273 [0.5945, 0.8685] | 0.7111 [0.6023, 0.8132] | 1,088 | 0.2031 [0.1724, 0.2350] | 0.3162 [0.2707, 0.3610] | 0.2473 [0.2118, 0.2818] | 0.7798 [0.7581, 0.8005] |
@@ -243,6 +254,7 @@ For paired model comparisons on HAM10000, we used **paired lesion-cluster permut
 Grad-CAM [5] was applied to `EXP-03` targeting `model.features[-1]` (`1280 × 7 × 7` spatial feature map prior to `AdaptiveAvgPool2d(1)`) across `34` representative images (`17` HAM10000, `17` BCN20000; `src/evaluation/gradcam.py`, `scripts/run_gradcam_and_error_analysis.py`).
 
 **Table 12: Error Analysis Summary (`EXP-03`)**
+
 | Metric | HAM10000 Internal (`n = 1,467`) | BCN20000 External (`n = 16,284`) |
 | --- | ---: | ---: |
 | Correct Predictions | 1,240 (84.53%) | 8,810 (54.10%) |
