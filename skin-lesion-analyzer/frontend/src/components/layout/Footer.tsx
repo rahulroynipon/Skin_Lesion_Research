@@ -31,10 +31,10 @@ export function Footer() {
                 {INSTITUTION_INFO.university}, {INSTITUTION_INFO.city}
               </p>
               <p className="text-sm leading-[22px] text-slate-300">
-                {INSTITUTION_INFO.department} · Academic research prototype
+                {INSTITUTION_INFO.department}
               </p>
               <p className="text-sm leading-[22px] text-slate-300">
-                Research supervisor: {INSTITUTION_INFO.supervisor.name}
+                Academic research prototype
               </p>
             </div>
           </div>
