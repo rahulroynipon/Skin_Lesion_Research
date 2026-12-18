@@ -1,0 +1,143 @@
+{
+  "experiment_id": "EXP-07",
+  "experiment_slug": "EXP-07_resnet50_weighted_sampling",
+  "model_name": "resnet50",
+  "imbalance_strategy": "weighted_random_sampling",
+  "checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/resnet50/EXP-07_resnet50_weighted_sampling/best_model.pt",
+  "checkpoint_epoch": 19,
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "sample_count": 1467,
+  "device": "mps",
+  "evaluated_at_utc": "2026-12-18T04:25:35.641017+00:00",
+  "accuracy": 0.8384458077709611,
+  "precision_macro": 0.7400041107562414,
+  "recall_macro": 0.6935614803602698,
+  "macro_f1": 0.7108750534232735,
+  "balanced_accuracy": 0.6935614803602698,
+  "macro_roc_auc_ovr": 0.9618324657191837,
+  "roc_auc_defined_classes": 7,
+  "per_class": {
+    "akiec": {
+      "precision": 0.66,
+      "recall": 0.75,
+      "f1": 0.7021276595744681,
+      "support": 44,
+      "roc_auc_ovr": 0.9854500734683448
+    },
+    "bcc": {
+      "precision": 0.7878787878787878,
+      "recall": 0.7323943661971831,
+      "f1": 0.7591240875912408,
+      "support": 71,
+      "roc_auc_ovr": 0.9782880665079301
+    },
+    "bkl": {
+      "precision": 0.8174603174603174,
+      "recall": 0.5988372093023255,
+      "f1": 0.6912751677852349,
+      "support": 172,
+      "roc_auc_ovr": 0.9435709796174911
+    },
+    "df": {
+      "precision": 0.6,
+      "recall": 0.4,
+      "f1": 0.48,
+      "support": 15,
+      "roc_auc_ovr": 0.9842056932966023
+    },
+    "mel": {
+      "precision": 0.5988700564971752,
+      "recall": 0.6162790697674418,
+      "f1": 0.6074498567335244,
+      "support": 172,
+      "roc_auc_ovr": 0.9094459908413397
+    },
+    "nv": {
+      "precision": 0.8976377952755905,
+      "recall": 0.9392378990731205,
+      "f1": 0.9179667840966281,
+      "support": 971,
+      "roc_auc_ovr": 0.9499539051858744
+    },
+    "vasc": {
+      "precision": 0.8181818181818182,
+      "recall": 0.8181818181818182,
+      "f1": 0.8181818181818182,
+      "support": 22,
+      "roc_auc_ovr": 0.9819125511167033
+    }
+  },
+  "confusion_matrix": [
+    [
+      33,
+      6,
+      1,
+      0,
+      3,
+      1,
+      0
+    ],
+    [
+      3,
+      52,
+      3,
+      0,
+      2,
+      10,
+      1
+    ],
+    [
+      8,
+      3,
+      103,
+      1,
+      26,
+      31,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      6,
+      4,
+      5,
+      0
+    ],
+    [
+      1,
+      1,
+      7,
+      0,
+      106,
+      55,
+      2
+    ],
+    [
+      4,
+      4,
+      12,
+      2,
+      36,
+      912,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      2,
+      18
+    ]
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "experiment_id": "EXP-03",
+  "experiment_slug": "EXP-03_efficientnet_b0_weighted_sampling",
+  "model_name": "efficientnet_b0",
+  "imbalance_strategy": "weighted_random_sampling",
+  "checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-03_efficientnet_b0_weighted_sampling/best_model.pt",
+  "checkpoint_epoch": 20,
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "sample_count": 1467,
+  "device": "mps",
+  "evaluated_at_utc": "2026-12-18T04:24:49.144596+00:00",
+  "accuracy": 0.8452624403544649,
+  "precision_macro": 0.7840781115102321,
+  "recall_macro": 0.7474800874012131,
+  "macro_f1": 0.760003271217066,
+  "balanced_accuracy": 0.7474800874012131,
+  "macro_roc_auc_ovr": 0.9719154198997462,
+  "roc_auc_defined_classes": 7,
+  "per_class": {
+    "akiec": {
+      "precision": 0.6956521739130435,
+      "recall": 0.7272727272727273,
+      "f1": 0.7111111111111111,
+      "support": 44,
+      "roc_auc_ovr": 0.9915191975979046
+    },
+    "bcc": {
+      "precision": 0.7058823529411765,
+      "recall": 0.8450704225352113,
+      "f1": 0.7692307692307693,
+      "support": 71,
+      "roc_auc_ovr": 0.986662092901247
+    },
+    "bkl": {
+      "precision": 0.76,
+      "recall": 0.6627906976744186,
+      "f1": 0.7080745341614907,
+      "support": 172,
+      "roc_auc_ovr": 0.9509428032683848
+    },
+    "df": {
+      "precision": 0.9,
+      "recall": 0.6,
+      "f1": 0.72,
+      "support": 15,
+      "roc_auc_ovr": 0.992929292929293
+    },
+    "mel": {
+      "precision": 0.6046511627906976,
+      "recall": 0.6046511627906976,
+      "f1": 0.6046511627906976,
+      "support": 172,
+      "roc_auc_ovr": 0.923870880847625
+    },
+    "nv": {
+      "precision": 0.9175991861648016,
+      "recall": 0.9289392378990731,
+      "f1": 0.9232343909928352,
+      "support": 971,
+      "roc_auc_ovr": 0.959905817082489
+    },
+    "vasc": {
+      "precision": 0.9047619047619048,
+      "recall": 0.8636363636363636,
+      "f1": 0.8837209302325582,
+      "support": 22,
+      "roc_auc_ovr": 0.9975778546712804
+    }
+  },
+  "confusion_matrix": [
+    [
+      32,
+      6,
+      2,
+      0,
+      3,
+      1,
+      0
+    ],
+    [
+      1,
+      60,
+      3,
+      0,
+      3,
+      4,
+      0
+    ],
+    [
+      7,
+      6,
+      114,
+      0,
+      18,
+      27,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      9,
+      1,
+      2,
+      0
+    ],
+    [
+      4,
+      3,
+      12,
+      0,
+      104,
+      47,
+      2
+    ],
+    [
+      1,
+      8,
+      17,
+      0,
+      43,
+      902,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      19
+    ]
+  ]
+}
