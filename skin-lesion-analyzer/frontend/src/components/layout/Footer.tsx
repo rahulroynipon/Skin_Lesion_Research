@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowUp } from "lucide-react";
 import { INSTITUTION_INFO } from "@/lib/constants";
 
@@ -67,7 +69,11 @@ export function Footer({ showResults = false }: { showResults?: boolean }) {
           {/* Back to Top */}
           <div className="md:col-span-2 md:flex md:justify-end">
             <a
-              href="#top"
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
               className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 text-sm font-medium text-[#E6F6F5] transition-colors duration-150 hover:border-[#0F9D9A] hover:bg-white/10 hover:text-white"
             >
               <ArrowUp className="h-4 w-4 text-[#0F9D9A]" />
