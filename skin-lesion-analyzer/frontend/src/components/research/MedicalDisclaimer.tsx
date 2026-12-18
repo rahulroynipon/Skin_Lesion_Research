@@ -1,5 +1,12 @@
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { MEDICAL_DISCLAIMER } from "@/lib/constants";
+
+const KEY_LIMITATIONS = [
+  "University research prototype for academic evaluation only.",
+  "Outputs are research predictions, not a medical diagnosis.",
+  "Do not use for clinical decisions or patient triage.",
+  "Consult a qualified dermatologist for any skin concern.",
+] as const;
 
 export function MedicalDisclaimer() {
   return (
@@ -8,17 +15,42 @@ export function MedicalDisclaimer() {
         <div
           role="note"
           aria-label="Academic Research Disclaimer"
-          className="rounded-xl border border-amber-300 border-l-4 border-l-[#B45309] bg-[#FEF3C7] p-6 text-[#B45309]"
+          className="overflow-hidden rounded-xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FEF3C7]"
         >
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]" />
-            <div>
-              <h2 className="text-[20px] font-semibold leading-[28px] text-[#0B1F3A]">
-                Academic Research Disclaimer
-              </h2>
-              <p className="mt-2 max-w-[70ch] text-base leading-[26px] text-[#1E293B]">
+          <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-200/70 text-[#B45309]">
+                  <AlertTriangle className="h-5 w-5" />
+                </span>
+                <h2 className="text-[20px] font-semibold leading-[28px] text-[#0B1F3A]">
+                  Academic Research Disclaimer
+                </h2>
+                <span className="rounded-full border border-amber-300 bg-white/70 px-2.5 py-0.5 text-[12px] font-medium text-[#B45309]">
+                  Research Use Only
+                </span>
+              </div>
+
+              <p className="mt-3 max-w-[68ch] text-base leading-[26px] text-[#1E293B]">
                 {MEDICAL_DISCLAIMER}
               </p>
+            </div>
+
+            <div className="rounded-lg border border-amber-200/80 bg-white/65 p-4 lg:col-span-5">
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-[#B45309]">
+                Scope &amp; Safety Notice
+              </p>
+              <ul className="mt-2.5 space-y-2">
+                {KEY_LIMITATIONS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-[13px] leading-[19px] text-[#1E293B]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B45309]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
