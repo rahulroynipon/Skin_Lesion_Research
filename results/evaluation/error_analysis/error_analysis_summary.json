@@ -1,0 +1,443 @@
+{
+  "checkpoint_path": "/Users/rahul/Downloads/selected paper/Skin_Lesion_Research/models/efficientnet_b0/EXP-03_efficientnet_b0_weighted_sampling/best_model.pt",
+  "target_layer": "model.features[-1]",
+  "device": "mps",
+  "HAM10000_internal": {
+    "dataset": "HAM10000_internal",
+    "total": 1467,
+    "correct": 1240,
+    "incorrect": 227,
+    "error_rate": 0.154738,
+    "high_conf_errors_ge_0_90": 53,
+    "high_conf_errors_ge_0_99": 10,
+    "mean_conf_correct": 0.939139,
+    "mean_conf_incorrect": 0.746573,
+    "per_class_tp_fp_fn": {
+      "akiec": {
+        "tp": 32,
+        "fp": 14,
+        "fn": 12
+      },
+      "bcc": {
+        "tp": 60,
+        "fp": 25,
+        "fn": 11
+      },
+      "bkl": {
+        "tp": 114,
+        "fp": 36,
+        "fn": 58
+      },
+      "df": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 6
+      },
+      "mel": {
+        "tp": 104,
+        "fp": 68,
+        "fn": 68
+      },
+      "nv": {
+        "tp": 902,
+        "fp": 81,
+        "fn": 69
+      },
+      "vasc": {
+        "tp": 19,
+        "fp": 2,
+        "fn": 3
+      }
+    }
+  },
+  "BCN20000_external": {
+    "dataset": "BCN20000_external",
+    "total": 16284,
+    "correct": 8810,
+    "incorrect": 7474,
+    "error_rate": 0.458978,
+    "high_conf_errors_ge_0_90": 2759,
+    "high_conf_errors_ge_0_99": 935,
+    "mean_conf_correct": 0.878011,
+    "mean_conf_incorrect": 0.768496,
+    "per_class_tp_fp_fn": {
+      "akiec": {
+        "tp": 344,
+        "fp": 1350,
+        "fn": 744
+      },
+      "bcc": {
+        "tp": 1424,
+        "fp": 455,
+        "fn": 2252
+      },
+      "bkl": {
+        "tp": 680,
+        "fp": 1699,
+        "fn": 871
+      },
+      "df": {
+        "tp": 36,
+        "fp": 306,
+        "fn": 132
+      },
+      "mel": {
+        "tp": 1413,
+        "fp": 631,
+        "fn": 2590
+      },
+      "nv": {
+        "tp": 4856,
+        "fp": 2961,
+        "fn": 791
+      },
+      "vasc": {
+        "tp": 57,
+        "fp": 72,
+        "fn": 94
+      }
+    }
+  },
+  "gradcam_figures": [
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0030487",
+      "true_label": "akiec",
+      "predicted_label": "akiec",
+      "confidence": 0.999998,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0030487__true-akiec__pred-akiec__conf-1.0000.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0030712",
+      "true_label": "bcc",
+      "predicted_label": "bcc",
+      "confidence": 0.999998,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0030712__true-bcc__pred-bcc__conf-1.0000.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0025876",
+      "true_label": "bkl",
+      "predicted_label": "bkl",
+      "confidence": 0.999993,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0025876__true-bkl__pred-bkl__conf-1.0000.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0028651",
+      "true_label": "df",
+      "predicted_label": "df",
+      "confidence": 0.99969,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0028651__true-df__pred-df__conf-0.9997.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0033299",
+      "true_label": "mel",
+      "predicted_label": "mel",
+      "confidence": 0.99996,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0033299__true-mel__pred-mel__conf-1.0000.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0030962",
+      "true_label": "nv",
+      "predicted_label": "nv",
+      "confidence": 1.0,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0030962__true-nv__pred-nv__conf-1.0000.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "correct",
+      "image_id": "ISIC_0027210",
+      "true_label": "vasc",
+      "predicted_label": "vasc",
+      "confidence": 0.999999,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/correct__ISIC_0027210__true-vasc__pred-vasc__conf-1.0000.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0026849",
+      "true_label": "bkl",
+      "predicted_label": "bcc",
+      "confidence": 0.998516,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0026849__true-bkl__pred-bcc__conf-0.9985.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0026893",
+      "true_label": "bkl",
+      "predicted_label": "akiec",
+      "confidence": 0.99783,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0026893__true-bkl__pred-akiec__conf-0.9978.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0029013",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 0.997287,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0029013__true-mel__pred-nv__conf-0.9973.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0032197",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 0.997166,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0032197__true-mel__pred-nv__conf-0.9972.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0027144",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 0.997116,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0027144__true-mel__pred-nv__conf-0.9971.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0030786",
+      "true_label": "nv",
+      "predicted_label": "bcc",
+      "confidence": 0.996749,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0030786__true-nv__pred-bcc__conf-0.9967.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0024913",
+      "true_label": "akiec",
+      "predicted_label": "bcc",
+      "confidence": 0.995488,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/high_conf_incorrect__ISIC_0024913__true-akiec__pred-bcc__conf-0.9955.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "low_conf",
+      "image_id": "ISIC_0024505",
+      "true_label": "bkl",
+      "predicted_label": "bkl",
+      "confidence": 0.294928,
+      "correct": true,
+      "figure_path": "results/gradcam/ham10000_internal/low_conf__ISIC_0024505__true-bkl__pred-bkl__conf-0.2949.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "low_conf",
+      "image_id": "ISIC_0025842",
+      "true_label": "bkl",
+      "predicted_label": "akiec",
+      "confidence": 0.366873,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/low_conf__ISIC_0025842__true-bkl__pred-akiec__conf-0.3669.png"
+    },
+    {
+      "dataset": "HAM10000_internal",
+      "category": "low_conf",
+      "image_id": "ISIC_0033675",
+      "true_label": "df",
+      "predicted_label": "mel",
+      "confidence": 0.372482,
+      "correct": false,
+      "figure_path": "results/gradcam/ham10000_internal/low_conf__ISIC_0033675__true-df__pred-mel__conf-0.3725.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0059899",
+      "true_label": "akiec",
+      "predicted_label": "akiec",
+      "confidence": 1.0,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0059899__true-akiec__pred-akiec__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0053559",
+      "true_label": "bcc",
+      "predicted_label": "bcc",
+      "confidence": 1.0,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0053559__true-bcc__pred-bcc__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0056732",
+      "true_label": "bkl",
+      "predicted_label": "bkl",
+      "confidence": 0.9999,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0056732__true-bkl__pred-bkl__conf-0.9999.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0063605",
+      "true_label": "df",
+      "predicted_label": "df",
+      "confidence": 0.998409,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0063605__true-df__pred-df__conf-0.9984.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0064980",
+      "true_label": "mel",
+      "predicted_label": "mel",
+      "confidence": 0.999981,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0064980__true-mel__pred-mel__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0071168",
+      "true_label": "nv",
+      "predicted_label": "nv",
+      "confidence": 1.0,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0071168__true-nv__pred-nv__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "correct",
+      "image_id": "ISIC_0072479",
+      "true_label": "vasc",
+      "predicted_label": "vasc",
+      "confidence": 0.999947,
+      "correct": true,
+      "figure_path": "results/gradcam/bcn20000_external/correct__ISIC_0072479__true-vasc__pred-vasc__conf-0.9999.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0059976",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 1.0,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0059976__true-mel__pred-nv__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0053569",
+      "true_label": "bkl",
+      "predicted_label": "nv",
+      "confidence": 1.0,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0053569__true-bkl__pred-nv__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0054206",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 1.0,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0054206__true-mel__pred-nv__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0066823",
+      "true_label": "bcc",
+      "predicted_label": "akiec",
+      "confidence": 1.0,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0066823__true-bcc__pred-akiec__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0058255",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 0.999999,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0058255__true-mel__pred-nv__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0067519",
+      "true_label": "akiec",
+      "predicted_label": "bkl",
+      "confidence": 0.999997,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0067519__true-akiec__pred-bkl__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "high_conf_incorrect",
+      "image_id": "ISIC_0062655",
+      "true_label": "nv",
+      "predicted_label": "bkl",
+      "confidence": 0.999998,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/high_conf_incorrect__ISIC_0062655__true-nv__pred-bkl__conf-1.0000.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "low_conf",
+      "image_id": "ISIC_0053837",
+      "true_label": "bkl",
+      "predicted_label": "akiec",
+      "confidence": 0.212692,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/low_conf__ISIC_0053837__true-bkl__pred-akiec__conf-0.2127.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "low_conf",
+      "image_id": "ISIC_0053736",
+      "true_label": "akiec",
+      "predicted_label": "bkl",
+      "confidence": 0.216888,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/low_conf__ISIC_0053736__true-akiec__pred-bkl__conf-0.2169.png"
+    },
+    {
+      "dataset": "BCN20000_external",
+      "category": "low_conf",
+      "image_id": "ISIC_0061928",
+      "true_label": "mel",
+      "predicted_label": "nv",
+      "confidence": 0.219499,
+      "correct": false,
+      "figure_path": "results/gradcam/bcn20000_external/low_conf__ISIC_0061928__true-mel__pred-nv__conf-0.2195.png"
+    }
+  ]
+}
