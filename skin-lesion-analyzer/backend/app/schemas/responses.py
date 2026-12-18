@@ -73,3 +73,26 @@ class GradCAMResponse(BaseModel):
     explanation: str
     processing_time_ms: float
     disclaimer: str
+
+
+class BatchPredictionItem(BaseModel):
+    filename: str
+    status: str
+    predicted_class: Optional[str] = None
+    predicted_display_name: Optional[str] = None
+    top_score: Optional[float] = None
+    scores: list[ClassScore] = Field(default_factory=list)
+    preview_image: Optional[str] = None
+    processing_time_ms: Optional[float] = None
+    error: Optional[str] = None
+
+
+class BatchPredictionResponse(BaseModel):
+    total_images: int
+    succeeded: int
+    failed: int
+    class_counts: dict[str, int]
+    total_processing_time_ms: float
+    items: list[BatchPredictionItem]
+    model_info: PredictionModelInfo
+    disclaimer: str

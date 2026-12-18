@@ -113,3 +113,22 @@ def test_oversized_image_rejected(client: TestClient, monkeypatch: pytest.Monkey
 def test_missing_checkpoint_raises_model_load_error(tmp_path: Path) -> None:
     with pytest.raises(ModelLoadError):
         load_exp03_model(tmp_path / "does_not_exist.pt", device_preference="cpu")
+
+
+def test_batch_prediction_real_images(client: TestClient) -> None:
+    img_dir = RESEARCH_ROOT / "datasets" / "processed" / "HAM10000" / "images"
+    samples = list(img_dir.glob("*.jpg"))[:2]
+    files = [
+        ("files", (samples[0].name, samples[0].read_bytes(), "image/jpeg")),
+        ("files", (samples[1].name, samples[1].read_bytes(), "image/jpeg")),
+        ("files", ("bad.txt", b"invalid", "text/plain")),
+    ]
+    resp = client.post("/api/v1/predictions/batch", files=files)
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["total_images"] == 3
+    assert data["succeeded"] == 2
+    assert data["failed"] == 1
+    assert data["items"][0]["status"] == "ok"
+    assert len(data["items"][0]["scores"]) == 7
+    assert data["items"][2]["status"] == "error"

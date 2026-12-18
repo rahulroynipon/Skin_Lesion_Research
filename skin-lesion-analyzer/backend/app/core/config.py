@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     device_preference: Literal["auto", "mps", "cpu"] = "auto"
 
     max_upload_size_bytes: int = 10 * 1024 * 1024  # 10 MB
+    max_batch_size: int = 10
     min_image_dim: int = 32
     max_image_dim: int = 8192
 

@@ -1,4 +1,5 @@
 import {
+  BatchPredictionResponse,
   GradCAMResponse,
   HealthResponse,
   PredictionResponse,
@@ -49,6 +50,23 @@ export async function predictLesionGradcam(
   const formData = new FormData();
   formData.append("file", file);
   const res = await fetch(`${API_BASE_URL}/api/v1/predictions/gradcam`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    throw new Error(await parseErrorMessage(res));
+  }
+  return res.json();
+}
+
+export async function predictLesionBatch(
+  files: File[]
+): Promise<BatchPredictionResponse> {
+  const formData = new FormData();
+  for (const file of files) {
+    formData.append("files", file);
+  }
+  const res = await fetch(`${API_BASE_URL}/api/v1/predictions/batch`, {
     method: "POST",
     body: formData,
   });

@@ -45,3 +45,26 @@ export interface AnalysisResult {
   gradcam: GradCAMResponse | null;
   gradcamError: string | null;
 }
+
+export interface BatchPredictionItem {
+  filename: string;
+  status: "ok" | "error";
+  predicted_class: string | null;
+  predicted_display_name: string | null;
+  top_score: number | null;
+  scores: ClassScore[];
+  preview_image: string | null;
+  processing_time_ms: number | null;
+  error: string | null;
+}
+
+export interface BatchPredictionResponse {
+  total_images: number;
+  succeeded: number;
+  failed: number;
+  class_counts: Record<string, number>;
+  total_processing_time_ms: number;
+  items: BatchPredictionItem[];
+  model_info: PredictionModelInfo;
+  disclaimer: string;
+}
