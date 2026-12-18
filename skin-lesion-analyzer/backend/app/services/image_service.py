@@ -13,8 +13,8 @@ from torchvision import transforms
 from app.core.config import Settings
 from src.data.preprocessing import IMAGENET_MEAN, IMAGENET_STD, TARGET_SIZE
 
-ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png"}
-ALLOWED_FORMATS = {"JPEG", "PNG"}
+ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
 _EVAL_TENSOR_TRANSFORM = transforms.Compose([
     transforms.ToTensor(),
@@ -41,7 +41,7 @@ def validate_and_preprocess_image(
 
     ext = Path(filename or "").suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
-        raise ImageValidationError("Unsupported file extension. Allowed formats: JPG, JPEG, PNG.")
+        raise ImageValidationError("Unsupported file extension. Allowed formats: JPG, JPEG, PNG, WEBP.")
 
     try:
         with Image.open(io.BytesIO(raw_bytes)) as probe:
@@ -51,7 +51,7 @@ def validate_and_preprocess_image(
         raise ImageValidationError("Uploaded file is corrupted or not a valid image.") from exc
 
     if fmt not in ALLOWED_FORMATS:
-        raise ImageValidationError("Unsupported image format. Only JPEG and PNG are supported.")
+        raise ImageValidationError("Unsupported image format. Only JPEG, PNG, and WEBP are supported.")
 
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:

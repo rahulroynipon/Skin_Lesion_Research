@@ -68,3 +68,22 @@ export interface BatchPredictionResponse {
   model_info: PredictionModelInfo;
   disclaimer: string;
 }
+
+export type ItemAnalysisStatus =
+  | "idle"
+  | "queued"
+  | "analyzing"
+  | "done"
+  | "failed";
+
+export interface UploadedImageItem {
+  id: string;
+  file: File;
+  objectUrl: string;
+  status: ItemAnalysisStatus;
+  prediction: PredictionResponse | null;
+  gradcam: GradCAMResponse | null;
+  gradcamLoading: boolean;
+  gradcamError: string | null;
+  error: string | null;
+}

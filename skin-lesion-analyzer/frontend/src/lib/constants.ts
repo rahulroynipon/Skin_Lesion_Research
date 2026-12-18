@@ -1,8 +1,14 @@
 export const MEDICAL_DISCLAIMER =
-  "This application is an academic research and educational demonstration. It is not a medical diagnostic tool and must not be used to make medical decisions. Model predictions may be incorrect, especially on images from different sources or acquisition conditions. Consult a qualified healthcare professional for medical concerns.";
+  "This application is a university research prototype developed for academic evaluation. Outputs are not a medical diagnosis and must not be used to make clinical decisions. It is not a substitute for a qualified dermatologist or clinician. Seek professional medical care for any skin concern.";
+
+export const SLIM_DISCLAIMER =
+  "Research prototype. Not a medical diagnosis.";
+
+export const DERMOSCOPIC_NOTE =
+  "The model was trained on dermoscopic images. Results on ordinary photographs may be unreliable. Images are not converted or altered to look dermoscopic.";
 
 export const GRADCAM_EXPLANATION =
-  "Grad-CAM highlights image regions that contribute to the model's output. It does not prove that the model has identified a clinically meaningful feature.";
+  "Warmer regions indicate areas that influenced the prediction more.";
 
 export const SUPPORTED_CLASSES = [
   { code: "AKIEC", displayName: "Actinic keratoses" },
@@ -15,12 +21,16 @@ export const SUPPORTED_CLASSES = [
 ] as const;
 
 export const RESEARCH_METRICS = {
-  title:
+  title: "AI-Based Skin Disease Detection from Skin Images",
+  paperTitle:
     "Cross-Dataset Generalization of EfficientNet-B0 and ResNet50 for Multi-Class Skin Lesion Classification",
-  selectedModel: "EfficientNet-B0 (EXP-03 — Weighted Random Sampling)",
+  selectedModel: "EfficientNet-B0 (EXP-03)",
+  trainingStrategy: "Weighted Random Sampling",
   internal: {
     dataset: "HAM10000 Internal Test (n = 1,467)",
     accuracy: "84.53%",
+    macroPrecision: "78.41%",
+    macroRecall: "74.75%",
     macroF1: "76.00%",
     macroRocAuc: "97.19%",
   },
@@ -30,4 +40,48 @@ export const RESEARCH_METRICS = {
     macroF1: "40.61%",
     macroRocAuc: "83.41%",
   },
+} as const;
+
+export const INSTITUTION_INFO = {
+  university: "City University",
+  city: "Dhaka, Bangladesh",
+  department: "Department of Computer Science and Engineering (CSE)",
+  researchTitle: "AI-Based Skin Disease Detection from Skin Images",
+  supervisor: {
+    name: "Naima Sultana Ayesha",
+    role: "Lecturer · Research Supervisor",
+    email: "naimaayesha72@gmail.com",
+    initials: "NA",
+    photo: "/images/supervisor-naima.jpg",
+  },
+  teamMembers: [
+    {
+      name: "Rahul Roy Nipon",
+      role: "Research Team Member",
+      email: "rahulroynipon@gmail.com",
+      initials: "RN",
+      isPlaceholder: false,
+    },
+    {
+      name: "Team Member 02",
+      role: "Research Team Member",
+      email: "Details to be added",
+      initials: "02",
+      isPlaceholder: true,
+    },
+    {
+      name: "Team Member 03",
+      role: "Research Team Member",
+      email: "Details to be added",
+      initials: "03",
+      isPlaceholder: true,
+    },
+    {
+      name: "Team Member 04",
+      role: "Research Team Member",
+      email: "Details to be added",
+      initials: "04",
+      isPlaceholder: true,
+    },
+  ],
 } as const;

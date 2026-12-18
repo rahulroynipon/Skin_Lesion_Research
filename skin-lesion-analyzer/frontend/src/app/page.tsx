@@ -1,236 +1,290 @@
 "use client";
 
-import { useState } from "react";
-import { Download, RotateCcw } from "lucide-react";
-import { GradCamPanels } from "@/components/gradcam/GradCamPanels";
+import { useEffect, useRef, useState } from "react";
+import { PredictionDetailsSection } from "@/components/gradcam/PredictionDetailsSection";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/layout/Hero";
-import { AboutSection } from "@/components/research/AboutSection";
 import { MedicalDisclaimer } from "@/components/research/MedicalDisclaimer";
-import { ResearchSection } from "@/components/research/ResearchSection";
-import { BatchComparisonResults } from "@/components/results/BatchComparisonResults";
-import { ClassScoresChart } from "@/components/results/ClassScoresChart";
-import { PredictionSummary } from "@/components/results/PredictionSummary";
-import { BatchUploadCard } from "@/components/upload/BatchUploadCard";
-import { ImageUploadCard } from "@/components/upload/ImageUploadCard";
-import { useLesionAnalysis } from "@/hooks/useLesionAnalysis";
-import { downloadAnalysisPdf } from "@/lib/pdfReport";
-import { predictLesionBatch, predictLesionGradcam } from "@/services/api";
-import { BatchPredictionResponse, GradCAMResponse } from "@/types/api";
+import { MethodologySection } from "@/components/research/MethodologySection";
+import { PerformanceSection } from "@/components/research/PerformanceSection";
+import { TeamSection } from "@/components/research/TeamSection";
+import { BatchResultsSection } from "@/components/results/BatchResultsSection";
+import { UnifiedUploadSection } from "@/components/upload/UnifiedUploadSection";
+import { predictLesion, predictLesionGradcam } from "@/services/api";
+import { UploadedImageItem } from "@/types/api";
+
+const MAX_BATCH_IMAGES = 10;
+const ALLOWED_MIME_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
+const ALLOWED_EXTS = [".jpg", ".jpeg", ".png", ".webp"];
+
+function isValidImageFile(file: File): boolean {
+  if (ALLOWED_MIME_TYPES.has(file.type.toLowerCase())) return true;
+  const lowerName = file.name.toLowerCase();
+  return ALLOWED_EXTS.some((ext) => lowerName.endsWith(ext));
+}
+
+function makeFileId(file: File): string {
+  return `${file.name}-${file.size}-${file.lastModified}`;
+}
 
 export default function HomePage() {
-  const [mode, setMode] = useState<"single" | "batch">("single");
-  const {
-    selectedFile,
-    previewUrl,
-    isAnalyzing,
-    error,
-    result,
-    selectFile,
-    clearAll,
-    analyze,
-  } = useLesionAnalysis();
-
-  const [batchFiles, setBatchFiles] = useState<File[]>([]);
-  const [batchLoading, setBatchLoading] = useState(false);
-  const [batchError, setBatchError] = useState<string | null>(null);
-  const [batchResult, setBatchResult] = useState<BatchPredictionResponse | null>(null);
-  const [batchGradcam, setBatchGradcam] = useState<{
-    filename: string;
-    data: GradCAMResponse;
+  const [items, setItems] = useState<UploadedImageItem[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [uploadMessage, setUploadMessage] = useState<{
+    type: "error" | "warning" | "info";
+    text: string;
   } | null>(null);
-  const [loadingGradcamIdx, setLoadingGradcamIdx] = useState<number | null>(null);
 
-  const handleAddBatchFiles = (newFiles: FileList | null) => {
-    if (!newFiles) return;
-    setBatchError(null);
-    setBatchResult(null);
-    setBatchGradcam(null);
-    const merged = [...batchFiles, ...Array.from(newFiles)].slice(0, 10);
-    setBatchFiles(merged);
-  };
+  const itemsRef = useRef<UploadedImageItem[]>([]);
+  itemsRef.current = items;
 
-  const handleAnalyzeBatch = async () => {
-    if (batchFiles.length === 0 || batchLoading) return;
-    setBatchLoading(true);
-    setBatchError(null);
-    setBatchGradcam(null);
-    try {
-      const res = await predictLesionBatch(batchFiles);
-      setBatchResult(res);
-    } catch (err) {
-      setBatchError(
-        err instanceof Error ? err.message : "Failed to analyze batch."
-      );
-    } finally {
-      setBatchLoading(false);
+  useEffect(() => {
+    return () => {
+      itemsRef.current.forEach((item) => URL.revokeObjectURL(item.objectUrl));
+    };
+  }, []);
+
+  const handleAddFiles = (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+
+    const incoming = Array.from(fileList);
+    const existingIds = new Set(items.map((item) => item.id));
+    const accepted: UploadedImageItem[] = [];
+    let invalidCount = 0;
+    let duplicateCount = 0;
+    let skippedCapCount = 0;
+
+    for (const file of incoming) {
+      if (!isValidImageFile(file)) {
+        invalidCount += 1;
+        continue;
+      }
+      const id = makeFileId(file);
+      if (
+        existingIds.has(id) ||
+        accepted.some((existing) => existing.id === id)
+      ) {
+        duplicateCount += 1;
+        continue;
+      }
+      if (items.length + accepted.length >= MAX_BATCH_IMAGES) {
+        skippedCapCount += 1;
+        continue;
+      }
+      accepted.push({
+        id,
+        file,
+        objectUrl: URL.createObjectURL(file),
+        status: "idle",
+        prediction: null,
+        gradcam: null,
+        gradcamLoading: false,
+        gradcamError: null,
+        error: null,
+      });
+    }
+
+    if (accepted.length > 0) {
+      setItems((prev) => [...prev, ...accepted]);
+    }
+
+    if (skippedCapCount > 0) {
+      setUploadMessage({
+        type: "warning",
+        text: `Only ${MAX_BATCH_IMAGES} images allowed. ${skippedCapCount} ${
+          skippedCapCount === 1 ? "was" : "were"
+        } skipped.`,
+      });
+    } else if (invalidCount > 0) {
+      setUploadMessage({
+        type: "error",
+        text: `${invalidCount} non-image or unsupported ${
+          invalidCount === 1 ? "file was" : "files were"
+        } rejected. Use JPG, PNG, or WEBP.`,
+      });
+    } else if (duplicateCount > 0) {
+      setUploadMessage({
+        type: "info",
+        text: `${duplicateCount} duplicate ${
+          duplicateCount === 1 ? "image was" : "images were"
+        } ignored.`,
+      });
+    } else {
+      setUploadMessage(null);
     }
   };
 
-  const handleInspectBatchGradcam = async (index: number) => {
-    const file = batchFiles[index];
-    if (!file) return;
-    setLoadingGradcamIdx(index);
+  const handleRemoveItem = (id: string) => {
+    setItems((prev) => {
+      const target = prev.find((item) => item.id === id);
+      if (target) {
+        URL.revokeObjectURL(target.objectUrl);
+      }
+      return prev.filter((item) => item.id !== id);
+    });
+    if (selectedId === id) {
+      setSelectedId(null);
+    }
+    setUploadMessage(null);
+  };
+
+  const handleClearAll = () => {
+    items.forEach((item) => URL.revokeObjectURL(item.objectUrl));
+    setItems([]);
+    setSelectedId(null);
+    setUploadMessage(null);
+  };
+
+  const loadGradcamForItem = async (id: string, file: File) => {
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, gradcamLoading: true, gradcamError: null }
+          : item
+      )
+    );
     try {
       const gc = await predictLesionGradcam(file);
-      setBatchGradcam({ filename: file.name, data: gc });
-    } catch (err) {
-      setBatchError(
-        err instanceof Error ? err.message : "Failed to generate Grad-CAM."
+      setItems((prev) =>
+        prev.map((item) =>
+          item.id === id
+            ? { ...item, gradcam: gc, gradcamLoading: false }
+            : item
+        )
       );
-    } finally {
-      setLoadingGradcamIdx(null);
+    } catch (err) {
+      setItems((prev) =>
+        prev.map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                gradcamLoading: false,
+                gradcamError:
+                  err instanceof Error
+                    ? err.message
+                    : "Failed to generate Grad-CAM.",
+              }
+            : item
+        )
+      );
     }
   };
 
+  const handleAnalyze = async () => {
+    if (items.length === 0 || isAnalyzing) return;
+    setIsAnalyzing(true);
+    setUploadMessage(null);
+
+    const snapshot = [...items];
+    setItems((prev) =>
+      prev.map((item) => ({
+        ...item,
+        status: "queued",
+        error: null,
+        prediction: null,
+        gradcam: null,
+        gradcamError: null,
+      }))
+    );
+
+    let firstSucceededId: string | null = null;
+
+    for (const current of snapshot) {
+      setItems((prev) =>
+        prev.map((item) =>
+          item.id === current.id ? { ...item, status: "analyzing" } : item
+        )
+      );
+
+      try {
+        const prediction = await predictLesion(current.file);
+        if (!firstSucceededId) {
+          firstSucceededId = current.id;
+          setSelectedId(current.id);
+        }
+        setItems((prev) =>
+          prev.map((item) =>
+            item.id === current.id
+              ? { ...item, status: "done", prediction }
+              : item
+          )
+        );
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : "Prediction failed.";
+        setItems((prev) =>
+          prev.map((item) =>
+            item.id === current.id
+              ? { ...item, status: "failed", error: message }
+              : item
+          )
+        );
+      }
+    }
+
+    setIsAnalyzing(false);
+
+    if (firstSucceededId) {
+      const firstFile = snapshot.find((i) => i.id === firstSucceededId)?.file;
+      if (firstFile) {
+        void loadGradcamForItem(firstSucceededId, firstFile);
+      }
+    }
+  };
+
+  const handleSelectDetails = (id: string) => {
+    setSelectedId(id);
+    const target = items.find((item) => item.id === id);
+    if (target && !target.gradcam && !target.gradcamLoading) {
+      void loadGradcamForItem(id, target.file);
+    }
+    document.getElementById("details")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const completedItems = items.filter(
+    (item) => item.status === "done" && item.prediction !== null
+  );
+  const selectedItem =
+    completedItems.find((item) => item.id === selectedId) ??
+    completedItems[0] ??
+    null;
+
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F5F7FA] text-[#1E293B]">
       <Header />
       <main className="flex-1">
         <Hero />
-
-        <section id="analyze" className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-6">
-          <MedicalDisclaimer />
-
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
-            <button
-              type="button"
-              onClick={() => setMode("single")}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                mode === "single"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Single Image (with Grad-CAM)
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("batch")}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                mode === "batch"
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Compare Multiple Images (Batch)
-            </button>
-          </div>
-
-          {mode === "single" ? (
-            <>
-              <ImageUploadCard
-                selectedFile={selectedFile}
-                previewUrl={previewUrl}
-                isAnalyzing={isAnalyzing}
-                error={error}
-                onSelectFile={selectFile}
-                onAnalyze={analyze}
-              />
-
-              {result && (
-                <div className="space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="text-xl font-bold text-slate-900">
-                      Analysis Results
-                    </h2>
-                    <div className="flex flex-wrap gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          downloadAnalysisPdf(
-                            result,
-                            selectedFile?.name || "skin_lesion_image"
-                          )
-                        }
-                        className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
-                      >
-                        <Download className="h-4 w-4" />
-                        Download Result (PDF)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={clearAll}
-                        className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
-                      >
-                        <RotateCcw className="h-4 w-4" />
-                        Analyze Another Image
-                      </button>
-                    </div>
-                  </div>
-
-                  <PredictionSummary prediction={result.prediction} />
-                  <ClassScoresChart
-                    scores={result.prediction.scores}
-                    predictedClass={result.prediction.predicted_class}
-                  />
-                  <GradCamPanels
-                    gradcam={result.gradcam}
-                    error={result.gradcamError}
-                  />
-                  <MedicalDisclaimer />
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <BatchUploadCard
-                files={batchFiles}
-                isAnalyzing={batchLoading}
-                error={batchError}
-                onAddFiles={handleAddBatchFiles}
-                onRemoveFile={(idx) => {
-                  setBatchFiles((prev) => prev.filter((_, i) => i !== idx));
-                  setBatchResult(null);
-                  setBatchGradcam(null);
-                }}
-                onClearAll={() => {
-                  setBatchFiles([]);
-                  setBatchResult(null);
-                  setBatchGradcam(null);
-                  setBatchError(null);
-                }}
-                onAnalyzeBatch={handleAnalyzeBatch}
-              />
-
-              {batchResult && (
-                <div className="space-y-6">
-                  <BatchComparisonResults
-                    batchResult={batchResult}
-                    loadingGradcamIndex={loadingGradcamIdx}
-                    onInspectGradcam={handleInspectBatchGradcam}
-                    onReset={() => {
-                      setBatchFiles([]);
-                      setBatchResult(null);
-                      setBatchGradcam(null);
-                      setBatchError(null);
-                    }}
-                  />
-
-                  {batchGradcam && (
-                    <div className="space-y-2">
-                      <p className="text-sm font-semibold text-slate-700">
-                        Grad-CAM Inspection: {batchGradcam.filename} (
-                        {batchGradcam.data.predicted_class})
-                      </p>
-                      <GradCamPanels gradcam={batchGradcam.data} error={null} />
-                    </div>
-                  )}
-
-                  <MedicalDisclaimer />
-                </div>
-              )}
-            </>
-          )}
-        </section>
-
-        <ResearchSection />
-        <AboutSection />
+        <UnifiedUploadSection
+          items={items}
+          isAnalyzing={isAnalyzing}
+          uploadMessage={uploadMessage}
+          onAddFiles={handleAddFiles}
+          onRemoveItem={handleRemoveItem}
+          onClearAll={handleClearAll}
+          onAnalyze={handleAnalyze}
+        />
+        <BatchResultsSection
+          items={items}
+          selectedId={selectedItem?.id ?? null}
+          onSelectItem={handleSelectDetails}
+        />
+        <PredictionDetailsSection
+          completedItems={completedItems}
+          selectedItem={selectedItem}
+          onSelectItem={handleSelectDetails}
+        />
+        <MethodologySection />
+        <PerformanceSection />
+        <TeamSection />
+        <MedicalDisclaimer />
       </main>
-
-      <footer className="border-t border-slate-200 bg-slate-50 py-6 text-center text-xs text-slate-500">
-        Skin Lesion AI Analyzer • Academic Research Demonstration (EXP-03 EfficientNet-B0) • Not for Clinical Diagnosis
-      </footer>
+      <Footer />
     </div>
   );
 }
