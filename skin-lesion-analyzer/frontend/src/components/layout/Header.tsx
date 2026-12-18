@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, ScanSearch, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "upload", label: "Upload" },
@@ -64,9 +64,11 @@ export function Header({ showResults = false }: { showResults?: boolean }) {
           className="inline-flex min-h-[44px] items-center gap-2.5 text-base font-semibold tracking-tight text-white"
         >
           <span
-            className="h-2.5 w-2.5 rounded-full bg-[#0F9D9A]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#0F9D9A]/50 bg-[#0F9D9A]/20 text-[#E6F6F5]"
             aria-hidden="true"
-          />
+          >
+            <ScanSearch className="h-4 w-4 text-[#0F9D9A]" />
+          </span>
           <span>Skin Lesion AI Analyzer</span>
         </a>
 
